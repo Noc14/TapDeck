@@ -1,0 +1,19 @@
+<resources>
+<style name="App" parent="android:style/Theme.Material.NoActionBar">
+ <item name="android:fontFamily">sans</item><item name="android:windowBackground">#101419</item>
+ <item name="android:statusBarColor">#101419</item><item name="android:windowLightStatusBar">false</item>
+ <item name="android:navigationBarColor">#151B22</item><item name="android:colorAccent">#65E1C2</item>
+ <item name="android:windowLightNavigationBar">false</item>
+ <item name="android:colorBackground">#101419</item>
+ <item name="android:textColorPrimary">#E8EFF6</item>
+ <item name="android:textColorSecondary">#9EB1C4</item>
+ <item name="android:alertDialogTheme">@style/DeckDialog</item>
+</style>
+<style name="DeckDialog" parent="android:style/Theme.Material.Dialog.Alert">
+ <item name="android:colorAccent">#65E1C2</item>
+ <item name="android:colorBackground">#19212A</item>
+ <item name="android:windowBackground">@drawable/dialog_surface</item>
+ <item name="android:textColorPrimary">#E8EFF6</item>
+ <item name="android:textColorSecondary">#A6B9CB</item>
+</style><string name="desc">点数字运行已绑定的电脑脚本</string>
+</resources>
