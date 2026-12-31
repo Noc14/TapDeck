@@ -1,0 +1,24 @@
+name: Prepare TapDeck draft
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  draft:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Collect TapDeck and the pinned upstream source
+        shell: pwsh
+        run: ./tools/bundle-source.ps1 -OutputFile "$PWD/TapDeck-6.0.0-Source.zip"
+      - name: Create a draft with both source trees
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v6.0.0 TapDeck-6.0.0-Source.zip release/SHA256SUMS.txt --draft --title "TapDeck 6.0.0" --target "$env:GITHUB_SHA" --notes-file release/NOTES.md
+          if ($LASTEXITCODE) { throw "Failed to create draft. Check permissions and release name." }
+          Write-Output 'Attach the signed APK and Windows EXE before publishing.'
